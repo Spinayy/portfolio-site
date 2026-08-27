@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevPro — Developer Portfolio</title>
+<meta name="description" content="Developer portfolio built with a plug-and-play Node/Express template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-brand"><span class="tag">&lt;/&gt;</span> <span id="brand-name">DevPro</span></div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about" class="active">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="hero-eyebrow" id="hero-greeting">Hello! I'm</p>
+      <h1 class="hero-name" id="hero-name">Your Name</h1>
+      <p class="hero-tagline" id="hero-tagline"></p>
+      <p class="hero-desc" id="hero-desc"></p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn btn-primary"><i data-lucide="code-2"></i> View Projects</a>
+        <a href="#contact" class="btn btn-outline"><i data-lucide="mail"></i> Contact Me</a>
+      </div>
+      <div class="hero-socials" id="hero-socials"></div>
+    </div>
+
+    <div class="terminal-card">
+      <div class="terminal-titlebar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span id="terminal-user">user@workspace:~</span>
+      </div>
+      <div class="terminal-body">
+        <div class="prompt" id="terminal-prompt">$ whoami</div>
+        <div id="terminal-lines"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2 class="section-title">About <span class="accent">Me</span></h2>
+    <div class="section-rule"></div>
+    <div class="about-grid">
+      <div class="gh-card">
+        <div class="gh-card-header">
+          <i data-lucide="github"></i>
+          <span id="gh-link-label">github.com/username</span>
+        </div>
+        <div class="contrib-grid" id="contrib-grid" aria-label="GitHub contribution graph">
+          <!-- filled by JS, or falls back to a static placeholder pattern -->
+        </div>
+        <div class="gh-legend"><span>Less</span><span class="contrib-cell" style="background:#161d27"></span><span class="contrib-cell" style="background:#1b4332"></span><span class="contrib-cell" style="background:#2a9d5c"></span><span class="contrib-cell" style="background:#3ddc84"></span><span>More</span></div>
+      </div>
+
+      <div class="about-text">
+        <div id="about-paragraphs"></div>
+        <ul class="about-meta" id="about-meta"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2 class="section-title">Skills</h2>
+    <div class="section-rule"></div>
+    <div class="skills-grid" id="skills-grid"></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="section-title">Projects</h2>
+    <div class="section-rule"></div>
+    <div class="project-carousel">
+      <div id="project-slide"></div>
+      <div class="carousel-controls">
+        <button class="carousel-arrow" id="prev-project" aria-label="Previous project"><i data-lucide="chevron-left"></i></button>
+        <div class="carousel-dots" id="project-dots"></div>
+        <button class="carousel-arrow" id="next-project" aria-label="Next project"><i data-lucide="chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2 class="section-title">Education &amp; Languages</h2>
+    <div class="section-rule"></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-icon"><i data-lucide="graduation-cap"></i></div>
+        <div id="education-list"></div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-icon"><i data-lucide="globe"></i></div>
+        <div>
+          <h3>Languages</h3>
+          <ul class="lang-list" id="languages-list"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="section-title">Contact</h2>
+    <div class="section-rule"></div>
+
+    <div class="contact-card">
+      <div>
+        <p id="contact-heading"></p>
+        <p id="contact-subheading"></p>
+      </div>
+      <div class="contact-actions" id="contact-actions"></div>
+    </div>
+
+    <form class="contact-form" id="contact-form" novalidate>
+      <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required maxlength="120" autocomplete="name">
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required maxlength="180" autocomplete="email">
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required maxlength="5000"></textarea>
+      </div>
+      <!-- honeypot: hidden from real users, bots tend to fill every field -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Website</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit" class="btn btn-primary" id="contact-submit"><i data-lucide="send"></i> Send Message</button>
+      <p class="form-status" id="form-status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span id="footer-text"></span>
+    <span>Built with <span class="heart">♥</span> and lots of ☕</span>
+  </div>
+</footer>
+
+<script src="/js/config.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
