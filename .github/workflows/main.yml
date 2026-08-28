@@ -29,6 +29,11 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Creates the Pages site automatically on first run instead of
+          # failing with "Get Pages site failed... Not Found" if Pages
+          # hasn't been enabled on this repo yet.
+          enablement: true
 
       # This site has no build step (plain HTML/CSS/JS) — we just package
       # the repo as-is. If you later add a build step (e.g. a bundler),
