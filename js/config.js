@@ -36,7 +36,7 @@ window.SITE_CONFIG = {
 
   socials: [
     { label: 'GitHub', icon: 'github', url: 'https://github.com/Spinayy' },
-    { label: 'LinkedIn', icon: 'linkedin', url: 'https://linkedin.com/in/giorgosnats' },
+    { label: 'LinkedIn', icon: 'linkedin', url: 'https://linkedin.com/in/giorgos-natsiopoulos-220114426' },
     { label: 'Email', icon: 'mail', url: 'mailto:natsgiorgos2@gmail.com' },
   ],
 
@@ -120,7 +120,7 @@ window.SITE_CONFIG = {
     subheading: "Let's build something amazing together!",
     email: 'natsgiorgos2@gmail.com',
     githubUrl: 'https://github.com/giorgosnats',
-    linkedinUrl: 'https://linkedin.com/in/giorgosnats',
+    linkedinUrl: 'https://linkedin.com/in/giorgos-natsiopoulos-220114426',
   },
 
   footer: {
