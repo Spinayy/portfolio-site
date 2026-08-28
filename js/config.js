@@ -3,9 +3,9 @@
 //  Nothing else needs to change for basic customization.
 // ============================================================
 window.SITE_CONFIG = {
-  brand: 'DevPro',
+  brand: '',
 
-  githubUsername: 'giorgosnats', // used to pull the live contribution graph + repo stats
+  githubUsername: 'Spinayy', // used to pull the live contribution graph + repo stats
 
   // This is a STATIC site (GitHub Pages) — there's no backend to email the contact
   // form for you, so it posts directly to Formspree instead.
@@ -21,7 +21,7 @@ window.SITE_CONFIG = {
     description:
       "I craft elegant solutions to complex problems with clean code and innovative thinking. Welcome to my personal workspace where ideas come to life.",
     terminal: {
-      user: 'giorgos@workspace',
+      user: 'spinayy@workspace',
       lines: [
         { label: 'OS', value: 'Ubuntu 22.04.4 LTS' },
         { label: 'Host', value: 'Personal Machine' },
@@ -35,9 +35,9 @@ window.SITE_CONFIG = {
   },
 
   socials: [
-    { label: 'GitHub', icon: 'github', url: 'https://github.com/giorgosnats' },
+    { label: 'GitHub', icon: 'github', url: 'https://github.com/Spinayy' },
     { label: 'LinkedIn', icon: 'linkedin', url: 'https://linkedin.com/in/giorgosnats' },
-    { label: 'Email', icon: 'mail', url: 'mailto:giorgos@example.com' },
+    { label: 'Email', icon: 'mail', url: 'mailto:natsgiorgos2@gmail.com' },
   ],
 
   techMarquee: [
@@ -54,7 +54,7 @@ window.SITE_CONFIG = {
     ],
     location: 'Kozani, Greece',
     age: 18,
-    email: 'giorgos@example.com',
+    email: 'natsgiorgos2@gmail.com',
   },
 
   skills: [
@@ -118,7 +118,7 @@ window.SITE_CONFIG = {
   contact: {
     heading: "I'm open to new opportunities and exciting projects.",
     subheading: "Let's build something amazing together!",
-    email: 'giorgos@example.com',
+    email: 'natsgiorgos2@gmail.com',
     githubUrl: 'https://github.com/giorgosnats',
     linkedinUrl: 'https://linkedin.com/in/giorgosnats',
   },
