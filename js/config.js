@@ -59,10 +59,10 @@ window.SITE_CONFIG = {
 
   skills: [
     { title: 'Programming', icon: 'code', items: 'JavaScript, Python, HTML, CSS, SQL, Go, Bash' },
-    { title: 'Linux', icon: 'linux', items: 'Ubuntu, Debian, Shell Scripting, System Management' },
+    { title: 'Linux', icon: 'terminal', items: 'Ubuntu, Debian, Shell Scripting, System Management' },
     { title: 'Servers', icon: 'server', items: 'Ubuntu Servers, SSH, FTP, Nginx, Service Management' },
     { title: 'Networking', icon: 'globe', items: 'TCP/IP, DNS, Firewall, Port Forwarding, VPN' },
-    { title: 'Tools', icon: 'tool', items: 'Git, Docker, VS Code, Postman, Figma, Linux CLI' },
+    { title: 'Tools', icon: 'wrench', items: 'Git, Docker, VS Code, Postman, Figma, Linux CLI' },
   ],
 
   // Shown if the live GitHub repos API call fails or returns nothing
