@@ -156,13 +156,18 @@
   lucide.createIcons();
 
   // ---------------- Live GitHub data ----------------
+  // This is a static site (GitHub Pages) — there's no backend to proxy these calls,
+  // so we hit GitHub's public, unauthenticated endpoints directly from the browser.
+  // Both of these allow CORS for public data, no token needed.
   async function loadGithubData() {
     const username = cfg.githubUsername;
     if (!username) return;
 
-    // Contribution graph
+    // Contribution graph — free public mirror (GitHub's own contribution calendar
+    // is only exposed via authenticated GraphQL, which can't be safely called
+    // from a static site since there's nowhere to hide a token).
     try {
-      const res = await fetch(`/api/github/${username}/contributions`);
+      const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`);
       if (res.ok) {
         const data = await res.json();
         renderContributionGraph(data.contributions || []);
@@ -174,18 +179,26 @@
     }
 
     // Repos -> feed into the project carousel if the owner hasn't set a fallback list
+    // Note: GitHub's unauthenticated REST API is limited to 60 requests/hour per
+    // visitor IP. Fine for a personal portfolio; if you outgrow it, keep
+    // projectsFallback filled in and this call is simply skipped.
+    if (cfg.projectsFallback && cfg.projectsFallback.length > 0) return;
     try {
-      const res = await fetch(`/api/github/${username}/repos`);
+      const res = await fetch(`https://api.github.com/users/${username}/repos?per_page=100&sort=updated`);
       if (res.ok) {
         const repos = await res.json();
-        if (repos.length && (!cfg.projectsFallback || cfg.projectsFallback.length === 0)) {
-          projects = repos.map((r) => ({
+        const top = repos
+          .filter((r) => !r.fork)
+          .sort((a, b) => b.stargazers_count - a.stargazers_count)
+          .slice(0, 6);
+        if (top.length) {
+          projects = top.map((r) => ({
             title: r.name,
             description: r.description || 'No description provided.',
             icon: 'folder-git-2',
             tags: [r.language].filter(Boolean),
-            githubUrl: r.url,
-            snippet: `// ${r.name}\n// ${r.stars} stars · ${r.language || 'multiple languages'}`,
+            githubUrl: r.html_url,
+            snippet: `// ${r.name}\n// ${r.stargazers_count} stars · ${r.language || 'multiple languages'}`,
           }));
           activeProject = 0;
           renderProject();
@@ -228,15 +241,20 @@
     statusEl.textContent = '';
     statusEl.className = 'form-status';
 
-    const payload = {
-      name: $('#name').value.trim(),
-      email: $('#email').value.trim(),
-      message: $('#message').value.trim(),
-      website: $('#website').value, // honeypot
-    };
+    const name = $('#name').value.trim();
+    const email = $('#email').value.trim();
+    const message = $('#message').value.trim();
+    const honeypot = $('#website').value; // bots tend to fill hidden fields
 
-    if (!payload.name || !payload.email || !payload.message) {
+    if (!name || !email || !message) {
       statusEl.textContent = 'Please fill in every field.';
+      statusEl.classList.add('err');
+      return;
+    }
+    if (honeypot) return; // silently drop likely-bot submissions
+
+    if (!cfg.formspreeEndpoint || cfg.formspreeEndpoint.includes('YOUR_FORM_ID')) {
+      statusEl.textContent = 'Contact form isn\'t set up yet — add your Formspree endpoint in config.js.';
       statusEl.classList.add('err');
       return;
     }
@@ -246,19 +264,19 @@
     submitBtn.innerHTML = 'Sending…';
 
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch(cfg.formspreeEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ name, email, message }),
       });
-      const data = await res.json();
 
-      if (res.ok && data.ok) {
+      if (res.ok) {
         statusEl.textContent = "Thanks — your message is on its way. I'll get back to you soon.";
         statusEl.classList.add('ok');
         form.reset();
       } else {
-        statusEl.textContent = data.error || 'Something went wrong. Please try again.';
+        const data = await res.json().catch(() => ({}));
+        statusEl.textContent = data.errors?.[0]?.message || 'Something went wrong. Please try again.';
         statusEl.classList.add('err');
       }
     } catch {

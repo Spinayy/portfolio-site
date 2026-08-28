@@ -7,6 +7,13 @@ window.SITE_CONFIG = {
 
   githubUsername: 'giorgosnats', // used to pull the live contribution graph + repo stats
 
+  // This is a STATIC site (GitHub Pages) — there's no backend to email the contact
+  // form for you, so it posts directly to Formspree instead.
+  // 1. Go to https://formspree.io, sign up free, create a form
+  // 2. Copy the endpoint it gives you (looks like https://formspree.io/f/xxxxabcd)
+  // 3. Paste it below
+  formspreeEndpoint: 'https://formspree.io/f/xdeoonap',
+
   hero: {
     greeting: "Hello! I'm",
     name: 'Giorgos Natsiopoulos',

@@ -1,54 +1,27 @@
-# DevPro — Plug-and-Play Developer Portfolio
+# DevPro — Static Portfolio (GitHub Pages)
 
-A dark, terminal-themed developer portfolio with a real Node/Express backend. Clone it, edit **one config file**, and push to GitHub — the whole site (content, projects, skills, GitHub stats, working contact form) is driven from `public/js/config.js`, no HTML editing required.
+This is the pure static version of the DevPro portfolio — no server, no build step, runs entirely on GitHub's own infrastructure via GitHub Pages.
 
-## What's included
+## What's different from the full version
 
-- **Frontend** — responsive static site (`public/`), no build step, no framework needed.
-- **Backend** — Express server (`server.js`) that:
-  - serves the frontend
-  - proxies the GitHub API so your **contribution graph and pinned repos load live** (no client-side rate limits, no exposed tokens)
-  - handles the **contact form** and emails submissions to you via SMTP (Gmail, Outlook, or any SMTP provider), with a local JSON fallback log if you haven't set up email yet
-  - has basic bot protection (honeypot field + rate limiting)
+- No backend. GitHub contribution graph and pinned repos are fetched **directly from the browser** using GitHub's public, unauthenticated APIs.
+- The contact form posts directly to **Formspree** (a free third-party form service) instead of an email server, since Pages can't run backend code.
 
-## 1. Run it locally
+## 1. Customize
 
-```bash
-git clone <your-repo-url>
-cd <your-repo>
-npm install
-cp .env.example .env
-npm start
-```
+Edit **`js/config.js`** — your name, bio, socials, skills, projects, education, and contact info all live there.
 
-Visit `http://localhost:3000`. The site works immediately — the contact form logs submissions to `data/messages.json` until you configure real email delivery (step 3).
+## 2. Set up the contact form (2 minutes)
 
-## 2. Make it yours
+1. Go to [formspree.io](https://formspree.io) and sign up free
+2. Create a new form, copy the endpoint it gives you (`https://formspree.io/f/xxxxabcd`)
+3. Paste it into `js/config.js`:
+   ```js
+   formspreeEndpoint: 'https://formspree.io/f/xxxxabcd',
+   ```
+4. Formspree's free tier gives you 50 submissions/month and emails them straight to your inbox — no other setup needed.
 
-Edit **`public/js/config.js`** — every piece of content on the page (your name, bio, socials, skills, projects, education, contact links) lives there as plain data. Nothing else needs to change.
-
-To pull your live GitHub contribution graph and pinned repos, set:
-```js
-githubUsername: 'your-github-username',
-```
-If you'd rather keep your own curated project list instead of auto-pulled repos, just keep entries in `projectsFallback` — the site only pulls live repos if that array is empty.
-
-Swap colors/fonts in `public/css/style.css` (all theme colors are CSS variables at the top of the file).
-
-## 3. Turn on the contact form (optional but recommended)
-
-In `.env`:
-```
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_SECURE=true
-SMTP_USER=your.email@gmail.com
-SMTP_PASS=your_app_password
-CONTACT_TO_EMAIL=your.email@gmail.com
-```
-For Gmail, generate an **App Password** at myaccount.google.com → Security → 2-Step Verification → App passwords (a normal Gmail password won't work). Any other SMTP provider — Outlook, Zoho, Resend, SendGrid's SMTP relay, etc. — works the same way, just swap the host/port.
-
-## 4. Push to GitHub
+## 3. Push to GitHub
 
 ```bash
 git init
@@ -58,52 +31,19 @@ git branch -M main
 git remote add origin https://github.com/<you>/<repo>.git
 git push -u origin main
 ```
-`.env` is already git-ignored, so your credentials never get committed.
 
-## 5. Deploy
+## 4. Turn on GitHub Pages
 
-Any Node host works. Two easy free options:
+1. On your repo, go to **Settings → Pages**
+2. Under "Build and deployment" → Source, choose **Deploy from a branch**
+3. Branch: **main**, folder: **/ (root)** → Save
+4. Wait ~1 minute, then refresh — GitHub shows you the live URL, something like:
+   `https://<you>.github.io/<repo>/`
 
-**Render**
-1. New → Web Service → connect your GitHub repo
-2. Build command: `npm install` · Start command: `npm start`
-3. Add your `.env` values under Environment
-4. Deploy — Render gives you a live URL
+That's it — GitHub now serves and hosts the site for free. Every time you `git push` to `main`, the live site updates automatically within a minute or two.
 
-**Railway**
-1. New Project → Deploy from GitHub repo
-2. Add the same environment variables
-3. Railway auto-detects `npm start`
+## Notes & limits
 
-Both platforms redeploy automatically on every push to `main`.
-
-## Project structure
-
-```
-.
-├── server.js              # Express app entry point
-├── routes/
-│   ├── github.js           # GitHub API proxy (profile, contributions, repos) — cached 15 min
-│   └── contact.js          # Contact form handler (email + local JSON fallback)
-├── public/
-│   ├── index.html           # Page shell — content is injected by main.js
-│   ├── css/style.css        # All styling (theme vars at the top)
-│   └── js/
-│       ├── config.js         # ← EDIT THIS to customize the site
-│       └── main.js           # Renders config.js into the DOM, handles carousel/form/nav
-└── data/messages.json      # Auto-created local log of contact submissions (git-ignored)
-```
-
-## API reference
-
-| Endpoint | Method | Description |
-|---|---|---|
-| `/api/github/:username/profile` | GET | Basic profile stats |
-| `/api/github/:username/contributions` | GET | Daily contribution calendar (via github-contributions-api.jogruber.de) |
-| `/api/github/:username/repos` | GET | Top 6 non-fork repos sorted by stars |
-| `/api/contact` | POST | `{ name, email, message }` → sends email / logs locally |
-| `/api/health` | GET | Uptime check |
-
-## License
-
-MIT — use it for your own portfolio freely.
+- GitHub's unauthenticated REST API allows 60 requests/hour per visitor IP for the pinned-repos fetch. Fine for personal traffic levels; if you'd rather not depend on that limit at all, just fill in `projectsFallback` in `config.js` with your own curated project list — the live-repo fetch is automatically skipped when that array isn't empty.
+- Custom domain: add a `CNAME` file at the root containing your domain, and point your DNS at GitHub's Pages IPs (instructions appear right in the Settings → Pages panel once you type your domain in).
+- Want the contact form to email you directly instead of via Formspree, or want the GitHub stats proxied server-side? That's the full backend version — happy to hand that back over if you change your mind later.
