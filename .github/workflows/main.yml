@@ -1,0 +1,43 @@
+name: Deploy to GitHub Pages
+
+on:
+  # Runs on every push to main
+  push:
+    branches: [main]
+  # Lets you trigger a deploy manually from the Actions tab
+  workflow_dispatch:
+
+# Allow only one deploy at a time; skip queued runs, finish in-progress ones
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      # This site has no build step (plain HTML/CSS/JS) — we just package
+      # the repo as-is. If you later add a build step (e.g. a bundler),
+      # run it here and point 'path' at the build output folder instead.
+      - name: Upload site as Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
